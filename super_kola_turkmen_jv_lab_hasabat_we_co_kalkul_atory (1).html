@@ -1,0 +1,1576 @@
+<script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "system-ui", "-apple-system", "sans-serif"]
+          },
+          boxShadow: {
+            card: "0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -6px rgba(15, 23, 42, 0.06)",
+            soft: "0 1px 3px rgba(15, 23, 42, 0.05)"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #eef2f6;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(220, 38, 38, 0.045) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(15, 23, 42, 0.05) 0px, transparent 50%);
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="number"],
+    input[type="text"],
+    select {
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #b91c1c;
+      cursor: pointer;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(185, 28, 28, 0.35);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+      background: #991b1b;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #b91c1c;
+      cursor: pointer;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(185, 28, 28, 0.35);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        padding: 0 !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-header {
+        display: flex !important;
+      }
+      .print-sheet {
+        box-shadow: none !important;
+        border: 1.5px solid #334155 !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen min-w-[1024px] py-6 px-6 xl:px-8" data-platform="desktop">
+  <div class="max-w-7xl mx-auto space-y-6">
+    <!-- Top Laboratory Header -->
+    <header class="bg-white rounded-3xl border border-slate-200/90 shadow-card overflow-hidden print-sheet">
+      <div class="h-1.5 w-full bg-gradient-to-r from-red-700 via-red-600 to-slate-900"></div>
+      <div class="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="flex items-start sm:items-center gap-4">
+          <div class="relative shrink-0">
+            <img
+              id="brandLogoImg"
+              src="super_kola_lab_icon.png"
+              alt="SUPER KOLA TURKMEN JV LAB"
+              class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-contain bg-slate-50 p-1.5 border border-slate-200/90 shadow-soft"
+            />
+            <div
+              id="brandLogoFallback"
+              class="hidden w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-red-700 to-red-600 text-white flex flex-col items-center justify-center shadow-soft select-none"
+            >
+              <span class="text-[10px] font-extrabold tracking-widest uppercase opacity-90">SK JV</span>
+              <span class="text-lg font-black leading-none tracking-tight">LAB</span>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold tracking-wide uppercase bg-red-50 text-red-700 border border-red-200/80">
+                <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
+                SUPER KOLA TURKMEN JV • LAB
+              </span>
+              <span class="text-xs font-semibold text-slate-500">
+                Created by Seyitmyradow Kadyr
+              </span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              CO₂ Gazlaşdyrma we Laboratoriýa Hasabat Ulgamy
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500">
+              Taýýar önüm, gazly suw, minerallaşdyrylan suw we sirop barlaglary • Himiýa we mikrobiologiýa gözegçiligi
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap sm:flex-nowrap items-center justify-between lg:justify-end gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+          <div class="bg-slate-50 border border-slate-200/80 rounded-2xl px-3.5 py-2 text-left sm:text-right">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Sene we Wagt</div>
+            <div id="headerLiveClock" class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">--.--.---- --:--</div>
+            <div class="text-[11px] font-semibold text-slate-500">1 GV = 1,977 g/l • Kompýuter (Desktop)</div>
+          </div>
+
+          <button
+            id="printReportBtn"
+            type="button"
+            title="Hasabaty peçat et (Ctrl+P)"
+            class="no-print inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-slate-900 hover:bg-red-700 active:scale-[0.99] text-white text-sm font-bold shadow-soft transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+            </svg>
+            <span>Hasabaty Peçat Et (Ctrl+P)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sample / Shift Metadata Strip -->
+      <div class="px-5 sm:px-6 py-3 bg-slate-50/90 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-slate-500 shrink-0">Smena / Ýazgy:</span>
+          <input
+            id="shiftInput"
+            type="text"
+            value="1-nji smena"
+            class="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 font-semibold text-slate-800 focus:border-red-500 focus:outline-none"
+          />
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-slate-500 shrink-0">Nusga №:</span>
+          <input
+            id="sampleIdInput"
+            type="text"
+            value="LAB-001"
+            class="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 font-semibold text-slate-800 focus:border-red-500 focus:outline-none"
+          />
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-slate-500 shrink-0">Laborant:</span>
+          <input
+            id="analystInput"
+            type="text"
+            placeholder="Ady, familiýasy"
+            class="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 font-semibold text-slate-800 focus:border-red-500 focus:outline-none"
+          />
+        </div>
+      </div>
+    </header>
+
+    <!-- Print Fallback Notice when inside sandboxed preview iframe -->
+    <div
+      id="printFallbackNotice"
+      class="no-print hidden rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs sm:text-sm text-amber-950 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+    >
+      <div class="space-y-1">
+        <div class="font-extrabold text-amber-900">Peçat penjiresi üçin bellik</div>
+        <p>
+          Görkezme (Preview) çarçuwasynda brauzeriň peçat buýrugy çäklendirilen bolup biler. Peçat etmek ýa-da PDF hökmünde ýatda saklamak üçin <strong>Ctrl + P</strong> (Windows) ýa-da <strong>Cmd + P</strong> (Mac) basyň, ýa-da sahypany aýry brauzer penjiresinde açyň. Aşakdaky hasabat tablisasy peçata doly taýýardyr.
+        </p>
+      </div>
+      <button
+        id="closePrintNoticeBtn"
+        type="button"
+        class="self-start sm:self-center px-3.5 py-1.5 rounded-xl bg-amber-900 hover:bg-amber-800 text-white text-xs font-bold shrink-0 cursor-pointer"
+      >
+        Düşnükli
+      </button>
+    </div>
+
+    <!-- Section 1: Sample Type & Product Selection -->
+    <section class="bg-white rounded-3xl border border-slate-200/90 shadow-card p-5 sm:p-6 space-y-5 print-sheet">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-red-700">1-nji bölüm • Barlag obýekti</span>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">
+            Barlag görnüşini we önümi saýlaň
+          </h2>
+        </div>
+
+        <div class="no-print inline-grid grid-cols-2 rounded-2xl bg-slate-100 p-1 border border-slate-200/80">
+          <button
+            id="objFinishedBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-soft transition cursor-pointer"
+          >
+            Taýýar önüm / Suw
+          </button>
+          <button
+            id="objSyrupBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer"
+          >
+            Sirop (Aram / Düzüm siroby)
+          </button>
+        </div>
+      </div>
+
+      <!-- Finished Product / Water Controls -->
+      <div id="finishedProductControls" class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+            Önüm ýa-da suw standarty
+          </span>
+          <span id="headerTargetBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-red-50 text-red-700 border border-red-200">
+            Kola standarty: 10,0 g/l • 11,5 °Bx
+          </span>
+        </div>
+
+        <!-- Product Selector Cards -->
+        <div id="productCardsGrid" class="no-print grid grid-cols-7 gap-2.5">
+          <button type="button" data-product="kola" class="product-card text-left rounded-2xl border-2 border-red-600 bg-red-50/30 p-3.5 transition shadow-soft cursor-pointer">
+            <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 mb-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span>
+              <span>11,5 °Bx</span>
+            </div>
+            <div class="font-extrabold text-slate-900 text-sm">Kola</div>
+            <div class="text-xs font-semibold text-red-700 mt-0.5">10,0 g/l</div>
+          </button>
+
+          <button type="button" data-product="gazly_suw" class="product-card text-left rounded-2xl border border-slate-200 hover:border-slate-300 bg-white p-3.5 transition cursor-pointer">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-400 mb-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block"></span>
+              <span>0,0 °Bx</span>
+            </div>
+            <div class="font-extrabold text-slate-900 text-sm">Gazly suw</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">9,5 g/l</div>
+          </button>
+
+          <button type="button" data-product="sprite" class="product-card text-left rounded-2xl border border-slate-200 hover:border-slate-300 bg-white p-3.5 transition cursor-pointer">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-400 mb-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+              <span>10,0 °Bx</span>
+            </div>
+            <div class="font-extrabold text-slate-900 text-sm">Sprite</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">9,0 g/l</div>
+          </button>
+
+          <button type="button" data-product="fanta" class="product-card text-left rounded-2xl border border-slate-200 hover:border-slate-300 bg-white p-3.5 transition cursor-pointer">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-400 mb-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block"></span>
+              <span>11,2 °Bx</span>
+            </div>
+            <div class="font-extrabold text-slate-900 text-sm">Fanta</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">8,5 g/l</div>
+          </button>
+
+          <button type="button" data-product="mineral_suw" class="product-card text-left rounded-2xl border border-slate-200 hover:border-slate-300 bg-white p-3.5 transition cursor-pointer">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-400 mb-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-teal-600 inline-block"></span>
+              <span>0,0 °Bx</span>
+            </div>
+            <div class="font-extrabold text-slate-900 text-sm leading-tight">Emeli minerallaşdyrylan suw</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">8,0 g/l</div>
+          </button>
+
+          <button type="button" data-product="energetik" class="product-card text-left rounded-2xl border border-slate-200 hover:border-slate-300 bg-white p-3.5 transition cursor-pointer">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-400 mb-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
+              <span>11,0 °Bx</span>
+            </div>
+            <div class="font-extrabold text-slate-900 text-sm">Energetikler</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">7,5 g/l</div>
+          </button>
+
+          <button type="button" data-product="custom" class="product-card text-left rounded-2xl border border-slate-200 hover:border-slate-300 bg-white p-3.5 transition cursor-pointer">
+            <div class="flex items-center justify-between text-[11px] font-bold text-blue-600 mb-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span>
+              <span>Erkin</span>
+            </div>
+            <div class="font-extrabold text-slate-900 text-sm">Özbaşdak</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">Islendik kada</div>
+          </button>
+        </div>
+
+        <!-- Dual Calculator Mode Switcher -->
+        <div class="no-print flex flex-wrap items-center gap-2.5 pt-1">
+          <button
+            id="modeLabBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-soft transition cursor-pointer"
+          >
+            <span class="text-red-400">▣</span>
+            1. Laboratoriýa Ölçegi (Basyş → CO₂)
+          </button>
+
+          <button
+            id="modeSaturatorBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition cursor-pointer"
+          >
+            <span class="text-emerald-600">⇄</span>
+            2. Saturator Sazlamasy (CO₂ → Basyş)
+          </button>
+        </div>
+      </div>
+
+      <!-- Dedicated Syrup Quality Control Panel -->
+      <div id="syrupPanel" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">
+              SIROP BARLAGY (ARAM / DÜZÜM SIROBY)
+            </span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">
+              Sirobyň fiziki-himiki, organoleptiki we mikrobiologik görkezijileri
+            </h3>
+          </div>
+          <span id="syrupOverallBadge" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
+            Laýyk
+          </span>
+        </div>
+
+        <!-- Syrup Name, Brix, Dilution Ratio & Dry Matter -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label for="syrupTypeSelect" class="block text-xs font-bold text-slate-700 mb-1">
+              Sirop görnüşi
+            </label>
+            <select
+              id="syrupTypeSelect"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold text-slate-900 focus:bg-white focus:outline-none"
+            >
+              <option value="Kola siroby" data-brix="58.0" data-ratio="1:4">Kola siroby</option>
+              <option value="Spraýt siroby" data-brix="55.0" data-ratio="1:4">Spraýt siroby</option>
+              <option value="Fanta siroby" data-brix="56.0" data-ratio="1:4">Fanta siroby</option>
+              <option value="Energetik siroby" data-brix="54.0" data-ratio="1:4">Energetik siroby</option>
+              <option value="Aram sirop" data-brix="60.0" data-ratio="1:4">Aram sirop</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="syrupBrixInput" class="block text-xs font-bold text-slate-700 mb-1">
+              Sirop Brix (°Bx)
+            </label>
+            <input
+              id="syrupBrixInput"
+              type="number"
+              min="0"
+              max="85"
+              step="0.1"
+              value="58.0"
+              class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-900"
+            />
+            <div id="syrupDryMatterHint" class="text-[11px] font-semibold text-blue-700 mt-1">
+              Gury madda: 58,000 %
+            </div>
+          </div>
+
+          <div>
+            <label for="syrupDilutionSelect" class="block text-xs font-bold text-slate-700 mb-1">
+              Goşma / Garyndy gatnaşygy
+            </label>
+            <select
+              id="syrupDilutionSelect"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold text-slate-900 focus:bg-white focus:outline-none"
+            >
+              <option value="1:4" selected>1 : 4 (1 bölek sirop + 4 bölek suw)</option>
+              <option value="1:5">1 : 5 (1 bölek sirop + 5 bölek suw)</option>
+              <option value="1:3">1 : 3 (1 bölek sirop + 3 bölek suw)</option>
+              <option value="Düzüm">Arassa düzüm / aram sirop</option>
+            </select>
+            <div id="syrupDilutedBrixHint" class="text-[11px] text-slate-500 mt-1">
+              1:4 garylanda çaklama Brix: ~11,6 °Bx
+            </div>
+          </div>
+
+          <div>
+            <label for="syrupBatchInput" class="block text-xs font-bold text-slate-700 mb-1">
+              Partiýa / Bak belgisi
+            </label>
+            <input
+              id="syrupBatchInput"
+              type="text"
+              value="Partiýa №1"
+              class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900"
+            />
+          </div>
+        </div>
+
+        <!-- Syrup Organoleptics, Acidity, pH, MAFA & Coli Index -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+          <!-- Syrup Organoleptics -->
+          <div id="syrupOrgCard" class="rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5 space-y-2">
+    <!-- Section 2: CO2 Calculator & Live Outputs -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left Inputs Card -->
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200/90 shadow-card p-5 sm:p-6 space-y-5 print-sheet">
+        <div class="border-b border-slate-100 pb-3.5">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-red-700">2-nji bölüm • Ölçeg we Sazlama</span>
+          <h2 id="leftCardTitle" class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">
+            Ölçeg görkezijilerini giriziň
+          </h2>
+          <p id="leftCardDesc" class="text-xs text-slate-500 mt-0.5">
+            Çüýşedäki manometr basyşyny, suwuklygyň temperaturasyny we Brix derejesini saýlaň.
+          </p>
+        </div>
+
+        <!-- Custom Target CO2 (shown when Özbaşdak is selected) -->
+        <div id="customTargetBox" class="hidden bg-blue-50/70 border border-blue-200 rounded-2xl p-4 space-y-2">
+          <div class="flex justify-between items-center">
+            <label for="customTargetInput" class="text-xs font-extrabold text-blue-950">Özbaşdak CO₂ standarty (g/l)</label>
+            <span id="customTargetVal" class="text-sm font-extrabold text-blue-700">8,50 g/l</span>
+          </div>
+          <input id="customTargetInput" type="number" min="0.5" max="15" step="0.1" value="8.5" class="w-full rounded-xl border border-blue-300 bg-white px-3.5 py-2 text-sm font-bold text-slate-900" />
+        </div>
+
+        <!-- Pressure Input Group (Lab Mode: Pressure -> CO2) -->
+        <div id="pressureInputGroup" class="space-y-2">
+          <div class="flex justify-between items-center">
+            <label for="pressNum" class="text-sm font-bold text-slate-800">Manometr basyşy (bar)</label>
+            <div class="flex items-center gap-1.5">
+              <input id="pressNum" type="number" min="0" max="10" step="0.05" value="3.20" class="w-24 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3 py-1.5 text-right text-sm font-extrabold text-slate-900 focus:border-red-500 focus:outline-none" />
+              <span class="text-xs font-bold text-slate-500">bar</span>
+            </div>
+          </div>
+          <input id="pressRange" type="range" min="0" max="6.5" step="0.05" value="3.20" class="w-full" />
+          <div class="flex justify-between text-[11px] font-medium text-slate-400">
+            <span>0,0 bar</span>
+            <span>1,5 bar</span>
+            <span>3,0 bar</span>
+            <span>4,5 bar</span>
+            <span>6,5 bar</span>
+          </div>
+        </div>
+
+        <!-- Target CO2 Input Group (Saturator Mode: CO2 -> Pressure) -->
+        <div id="targetCo2InputGroup" class="hidden space-y-2">
+          <div class="flex justify-between items-center">
+            <label for="desiredCo2Num" class="text-sm font-bold text-slate-800">Maksatly CO₂ mukdary (g/l)</label>
+            <div class="flex items-center gap-1.5">
+              <input id="desiredCo2Num" type="number" min="0.5" max="15" step="0.1" value="10.0" class="w-24 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3 py-1.5 text-right text-sm font-extrabold text-slate-900 focus:border-red-500 focus:outline-none" />
+              <span class="text-xs font-bold text-slate-500">g/l</span>
+            </div>
+          </div>
+          <input id="desiredCo2Range" type="range" min="1.0" max="12.5" step="0.1" value="10.0" class="w-full" />
+          <div class="flex justify-between text-[11px] font-medium text-slate-400">
+            <span>1,0 g/l</span>
+            <span>4,0 g/l</span>
+            <span>7,5 g/l</span>
+            <span>10,0 g/l</span>
+            <span>12,5 g/l</span>
+          </div>
+        </div>
+
+        <!-- Temperature Input Group -->
+        <div class="space-y-2">
+          <div class="flex justify-between items-center">
+            <label for="tempNum" class="text-sm font-bold text-slate-800">Suwuklygyň temperaturasy (°C)</label>
+            <div class="flex items-center gap-1.5">
+              <input id="tempNum" type="number" min="0" max="35" step="0.1" value="10.0" class="w-24 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3 py-1.5 text-right text-sm font-extrabold text-slate-900 focus:border-red-500 focus:outline-none" />
+              <span class="text-xs font-bold text-slate-500">°C</span>
+            </div>
+          </div>
+          <input id="tempRange" type="range" min="0" max="30" step="0.5" value="10.0" class="w-full" />
+          <div class="flex justify-between text-[11px] font-medium text-slate-400">
+            <span>0 °C</span>
+            <span>6 °C</span>
+            <span>15 °C</span>
+            <span>20 °C</span>
+            <span>30 °C</span>
+          </div>
+        </div>
+
+        <!-- Brix Input Group -->
+        <div class="space-y-2">
+          <div class="flex justify-between items-center gap-2">
+            <div class="flex items-center gap-2">
+              <label for="brixNum" class="text-sm font-bold text-slate-800">Brix derejesi (°Bx)</label>
+              <span id="waterTagBadge" class="hidden px-2 py-0.5 rounded-md text-[11px] font-bold bg-sky-100 text-sky-800">Suw: 0,0 °Bx</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input id="brixNum" type="number" min="0" max="25" step="0.1" value="11.5" class="w-24 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3 py-1.5 text-right text-sm font-extrabold text-slate-900 focus:border-red-500 focus:outline-none disabled:opacity-60" />
+              <span class="text-xs font-bold text-slate-500">°Bx</span>
+            </div>
+          </div>
+          <input id="brixRange" type="range" min="0" max="20" step="0.1" value="11.5" class="w-full disabled:opacity-50" />
+        </div>
+
+        <!-- pH, Conductivity & Air Presence -->
+        <div class="pt-3 border-t border-slate-100 space-y-3.5">
+          <div class="grid grid-cols-2 gap-3.5">
+            <div>
+              <label for="phInput" class="block text-xs font-bold text-slate-700 mb-1">pH derejesi</label>
+              <input id="phInput" type="number" min="1.5" max="11.0" step="0.05" value="4.20" class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3 py-2 text-sm font-bold text-slate-900 focus:border-red-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="ecInput" class="block text-xs font-bold text-slate-700 mb-1">Geçirijilik (µS/cm)</label>
+              <input id="ecInput" type="number" min="0" max="10000" step="1" value="450" class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3 py-2 text-sm font-bold text-slate-900 focus:border-red-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <label for="airCheck" class="flex items-center justify-between gap-3 rounded-2xl border border-amber-200/90 bg-amber-50/80 px-4 py-3 cursor-pointer">
+            <div>
+              <div class="text-xs sm:text-sm font-extrabold text-amber-950">Ulgamda howa (O₂ / N₂) barmy?</div>
+              <div class="text-[11px] text-amber-800">Howanyň bolmagy saturasiýa netijeliligine we köpürmä täsir edip biler</div>
+            </div>
+            <input id="airCheck" type="checkbox" checked class="w-5 h-5 accent-red-600 rounded cursor-pointer shrink-0" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Right Live Outputs Card -->
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200/90 shadow-card p-5 sm:p-6 flex flex-col justify-between space-y-5 print-sheet">
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-red-700">Hasaplanan görkezijiler</span>
+              <h2 id="rightCardTitle" class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">
+                Hasaplanan CO₂ Mukdary
+              </h2>
+            </div>
+            <span id="calcBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800">
+              Barlanýar
+            </span>
+          </div>
+
+          <!-- Dual Metric Sub-Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="rounded-2xl border border-slate-200/90 bg-slate-50/80 p-4 space-y-1.5">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">MASSA KONSENTRASIÝASY</div>
+              <div class="flex items-baseline gap-1.5">
+                <span id="mainGramText" class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">0,00</span>
+                <span class="text-sm font-extrabold text-slate-500">g/l</span>
+              </div>
+              <div class="text-xs font-bold text-emerald-700">
+                CO₂ agram paýy: <span id="massPercentText">0,000 %</span>
+              </div>
+              <div class="text-xs font-semibold text-blue-700">
+                <span id="dryMatterPercentText">Gury madda (Brix): 0,000 %</span>
+              </div>
+              <div id="kgPer1000LText" class="text-[11px] font-medium text-slate-400 pt-0.5">0,00 kg / 1000 L</div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200/90 bg-slate-50/80 p-4 flex flex-col justify-between space-y-2">
+              <div id="secondaryCardLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">GÖWRÜMLEÝIŇ GAZ</div>
+              <div class="flex items-baseline gap-1.5">
+                <span id="secondaryValueText" class="text-3xl sm:text-4xl font-black text-blue-600 tracking-tight">0,00</span>
+                <span id="secondaryUnitText" class="text-sm font-extrabold text-blue-500">GV</span>
+              </div>
+              <div id="secondarySubText" class="text-xs font-medium text-slate-500">1 GV = 1,977 g/l CO₂</div>
+            </div>
+          </div>
+
+          <!-- Target Range Visual Bar -->
+          <div class="rounded-2xl border border-slate-200/80 bg-white p-4 space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span id="rangeLabelText" class="font-bold text-slate-700">Kola üçin standart kada:</span>
+              <span id="rangeTargetText" class="font-extrabold text-slate-900">10,00 g/l</span>
+            </div>
+            <div class="relative h-3 rounded-full bg-slate-100 overflow-visible border border-slate-200/70">
+              <div id="targetZoneBar" class="absolute top-0 bottom-0 rounded-full bg-emerald-400/70 border border-emerald-600/30" style="left: 70%; width: 6%;"></div>
+              <div id="calcMarker" class="absolute -top-1 w-1.5 h-5 rounded-full bg-slate-900 shadow transition-all duration-150" style="left: 50%;"></div>
+            </div>
+            <div class="flex justify-between text-[10px] font-semibold text-slate-400">
+              <span>0 g/l</span>
+              <span>3,5 g/l</span>
+              <span>7,0 g/l</span>
+              <span>10,0 g/l</span>
+              <span>13,0 g/l</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Advisory Banner -->
+        <div id="advisoryBanner" class="rounded-2xl border border-amber-200 bg-amber-50/90 p-4 text-xs sm:text-sm text-amber-950 font-medium leading-relaxed">
+          Görkezijiler hasaplanýar...
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Lab Quality, Microbiology, Compliance & Printable Report -->
+    <section class="bg-white rounded-3xl border border-slate-200/90 shadow-card p-5 sm:p-6 space-y-6 print-sheet">
+      <!-- Compliance Header & Out-of-Spec Summary -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-red-700">3-nji bölüm • Himiýa, Mikrobiologiýa we Hasabat</span>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">
+            Laboratoriýa barlaglary we talaba laýyklyk kesgitlemesi
+          </h2>
+          <p id="outOfSpecSummary" class="text-xs font-semibold text-emerald-700 mt-1">
+            Ähli gözegçilik görkezijileri bellenen çäklerde.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <span class="text-xs font-bold text-slate-500">Jemleýji baha:</span>
+          <span id="overallComplianceBadge" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
+            Laýyk
+          </span>
+        </div>
+      </div>
+
+      <!-- 5 Laboratory Input Cards -->
+      <div class="no-print grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+        <!-- Organoleptika -->
+        <div id="organolepticCard" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-1">
+            <label for="organolepticSelect" class="text-xs font-extrabold text-slate-800">Organoleptika</label>
+            <span id="organolepticStatusTag" class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800">Laýyk</span>
+          </div>
+          <select id="organolepticSelect" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-900 focus:border-red-500 focus:outline-none">
+            <option value="compliant" selected>Talaba laýyk</option>
+            <option value="non_compliant">Talaba laýyk däl</option>
+          </select>
+          <input id="organolepticNoteInput" type="text" value="Reňki, tagamy, ysy we durylygy kadaly" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:border-red-500 focus:outline-none" />
+        </div>
+
+        <!-- Dry Matter & pH -->
+        <div id="phCard" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-extrabold text-slate-800">Gury madda we pH</span>
+            <span id="phStatusTag" class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800">Laýyk</span>
+          </div>
+          <div class="text-xs font-semibold text-slate-600">
+            Gury madda: <strong id="dryMatterCardVal" class="text-slate-900">0,000 %</strong>
+          </div>
+          <div class="flex items-center justify-between gap-1 text-[11px] text-slate-500">
+            <span>pH çäk:</span>
+            <div class="flex items-center gap-1">
+              <input id="phMinInput" type="number" min="1" max="10" step="0.1" value="2.5" class="w-12 rounded-lg border border-slate-300 bg-white px-1 py-0.5 text-center font-bold text-slate-800" />
+              <span>–</span>
+              <input id="phMaxInput" type="number" min="1" max="11" step="0.1" value="6.5" class="w-12 rounded-lg border border-slate-300 bg-white px-1 py-0.5 text-center font-bold text-slate-800" />
+            </div>
+          </div>
+          <div id="phNote" class="text-xs font-bold text-emerald-700">pH 4,20 — Laýyk</div>
+        </div>
+
+        <!-- Turşulyk -->
+        <div id="acidityCard" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-1">
+            <label for="acidityInput" class="text-xs font-extrabold text-slate-800">Turşulyk</label>
+            <span id="acidityStatusTag" class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800">Laýyk</span>
+          </div>
+          <input id="acidityInput" type="number" min="0" max="100" step="0.1" value="1.8" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm font-extrabold text-slate-900 focus:border-red-500 focus:outline-none" />
+          <div class="flex items-center justify-between text-[11px] text-slate-500">
+            <span>Maks. çäk:</span>
+            <input id="acidityMaxInput" type="number" min="0.1" max="100" step="0.1" value="3.5" class="w-16 rounded-lg border border-slate-300 bg-white px-1.5 py-0.5 text-right font-bold text-slate-800" />
+          </div>
+          <div id="acidityNote" class="text-xs font-bold text-emerald-700">1,8 — Laýyk</div>
+        </div>
+
+        <!-- MAFA (<= 1) -->
+        <div id="mafaCard" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-1">
+            <label for="mafaInput" class="text-xs font-extrabold text-slate-800">MAFA (≤ 1)</label>
+            <span id="mafaStatusTag" class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800">Laýyk</span>
+          </div>
+          <input id="mafaInput" type="number" min="0" max="10000" step="1" value="1" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm font-extrabold text-slate-900 focus:border-red-500 focus:outline-none" />
+          <div class="text-[11px] font-medium text-slate-500">Kada: umumy sany 1</div>
+          <div id="mafaNote" class="text-xs font-bold text-emerald-700">1 — Laýyk</div>
+        </div>
+
+        <!-- Koli indeks (<= 3) -->
+        <div id="coliCard" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-1">
+            <label for="coliInput" class="text-xs font-extrabold text-slate-800">Koli indeks (≤ 3)</label>
+            <span id="coliStatusTag" class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800">Laýyk</span>
+          </div>
+          <input id="coliInput" type="number" min="0" max="10000" step="1" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm font-extrabold text-slate-900 focus:border-red-500 focus:outline-none" />
+          <div class="text-[11px] font-medium text-slate-500">Kada: 3-den köp däl</div>
+          <div id="coliNote" class="text-xs font-bold text-emerald-700">0 — Laýyk</div>
+        </div>
+      </div>
+
+      <!-- Water & Air Technical Notes -->
+      <div class="no-print grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 space-y-1">
+          <div class="text-xs font-extrabold text-slate-800">Suw, pH we Geçirijilik Gözegçiligi</div>
+          <p id="waterSummaryBox" class="text-xs text-slate-600 leading-relaxed"></p>
+        </div>
+        <div class="rounded-2xl border border-amber-200/80 bg-amber-50/70 p-4 space-y-1">
+          <div class="text-xs font-extrabold text-amber-900">Howa (O₂ / N₂) Gözegçiligi</div>
+          <p id="airSummaryBox" class="text-xs text-amber-900 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- Formal Print / Report Summary Sheet -->
+      <div id="printableReportSheet" class="rounded-2xl border-2 border-slate-300 bg-white p-5 sm:p-6 space-y-4 print-sheet">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-3.5">
+          <div class="space-y-0.5">
+            <span class="text-[11px] font-black uppercase tracking-wider text-red-700">SUPER KOLA TURKMEN JV • LAB</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+              Laboratoriýa Barlagynyň Resmi Hasabaty
+            </h3>
+            <div class="text-xs font-medium text-slate-500">Created by Seyitmyradow Kadyr</div>
+            <div id="reportObjectSubtitle" class="text-xs font-bold text-slate-700 pt-1">
+              Barlag obýekti: Taýýar önüm / Suw
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:items-end gap-2">
+            <div class="text-xs text-slate-500">
+              Sene / Wagt: <strong id="reportDateTime" class="text-slate-800">--</strong>
+            </div>
+            <span id="reportVerdictBadge" class="px-3.5 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
+              Laýyk
+            </span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 text-left">
+                <th class="py-2.5 px-3.5 font-extrabold">Görkeziji</th>
+                <th class="py-2.5 px-3.5 font-extrabold">Hakyky / Hasaplanan</th>
+                <th class="py-2.5 px-3.5 font-extrabold">Kada / Çäk</th>
+                <th class="py-2.5 px-3.5 font-extrabold text-right">Netije</th>
+              </tr>
+            </thead>
+            <tbody id="reportTableBody" class="divide-y divide-slate-100 text-slate-800">
+              <tr>
+                <td class="py-2 px-3 font-semibold">Önüm / Suw we CO₂</td>
+                <td id="repCo2RowVal" class="py-2 px-3 font-bold">0,00 g/l (CO₂: 0,000 %)</td>
+                <td id="repCo2TargetRow" class="py-2 px-3">10,0 g/l (±0,35)</td>
+                <td id="repCo2Status" class="py-2 px-3 text-right font-extrabold text-emerald-700">Laýyk</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold">Organoleptika</td>
+                <td id="repOrganolepticVal" class="py-2 px-3">Reňki, tagamy, ysy we durylygy kadaly</td>
+                <td class="py-2 px-3">Talaba laýyk</td>
+                <td id="repOrganolepticStatus" class="py-2 px-3 text-right font-extrabold text-emerald-700">Laýyk</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold">Gury maddanyň agram paýy</td>
+                <td id="repDryMatterVal" class="py-2 px-3 font-bold">0,000 %</td>
+                <td id="repBrixInfo" class="py-2 px-3">Brix: 11,5 °Bx</td>
+                <td class="py-2 px-3 text-right font-semibold text-slate-600">Maglumat</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold">Turşulygy</td>
+                <td id="repAcidityVal" class="py-2 px-3 font-bold">1,8</td>
+                <td id="repAcidityNorm" class="py-2 px-3">≤ 3,5</td>
+                <td id="repAcidityStatus" class="py-2 px-3 text-right font-extrabold text-emerald-700">Laýyk</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold">pH görkezijisi (EC)</td>
+                <td id="repPhVal" class="py-2 px-3 font-bold">4,20 (450 µS/cm)</td>
+                <td id="repPhNorm" class="py-2 px-3">2,5 — 6,5</td>
+                <td id="repPhStatus" class="py-2 px-3 text-right font-extrabold text-emerald-700">Laýyk</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold">MAFA (umumy sany)</td>
+                <td id="repMafaVal" class="py-2 px-3 font-bold">1</td>
+                <td class="py-2 px-3">≤ 1 (kada 1)</td>
+                <td id="repMafaStatus" class="py-2 px-3 text-right font-extrabold text-emerald-700">Laýyk</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold">Koli indeks</td>
+                <td id="repColiVal" class="py-2 px-3 font-bold">0</td>
+                <td class="py-2 px-3">≤ 3 (3-den köp däl)</td>
+                <td id="repColiStatus" class="py-2 px-3 text-right font-extrabold text-emerald-700">Laýyk</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Laboratory Head Signature Block -->
+        <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-end justify-between gap-6 text-xs sm:text-sm">
+          <div class="space-y-1">
+            <div class="text-slate-600">
+              Barlagy geçiren laborant: <strong id="repAnalystName" class="text-slate-900">_____________________</strong>
+            </div>
+            <div id="repShiftSampleMeta" class="text-[11px] font-medium text-slate-400">
+              Smena: 1-nji smena • Nusga №: LAB-001 • SUPER KOLA TURKMEN JV • LAB
+            </div>
+          </div>
+          <div class="sm:text-right space-y-1">
+            <div class="font-extrabold text-slate-900">Barlaghana müdiriniň goly: _________________________</div>
+            <div class="text-[11px] font-medium text-slate-500">Gol we möhür ýeri</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Product standards configuration (Kola default Brix = 11.5 °Bx)
+    const PRODUCTS = {
+      kola: { name: "Kola", target: 10.0, brix: 11.5, isWater: false },
+      gazly_suw: { name: "Gazly suw", target: 9.5, brix: 0.0, isWater: true },
+      sprite: { name: "Spraýt", target: 9.0, brix: 10.0, isWater: false },
+      fanta: { name: "Fanta", target: 8.5, brix: 11.2, isWater: false },
+      mineral_suw: { name: "Minerallaşdyrylan suw", target: 8.0, brix: 0.0, isWater: true },
+      energetik: { name: "Energetik", target: 7.5, brix: 11.0, isWater: false },
+      custom: { name: "Özbaşdak", target: 8.5, brix: 10.0, isWater: false }
+    };
+
+    let selectedProductKey = "kola";
+    let activeMode = "lab"; // "lab" or "saturator"
+    let objectMode = "finished"; // "finished" or "syrup"
+
+    // DOM elements
+    const brandLogoImg = document.getElementById("brandLogoImg");
+    const brandLogoFallback = document.getElementById("brandLogoFallback");
+    const printReportBtn = document.getElementById("printReportBtn");
+    const printFallbackNotice = document.getElementById("printFallbackNotice");
+    const closePrintNoticeBtn = document.getElementById("closePrintNoticeBtn");
+    const headerLiveClock = document.getElementById("headerLiveClock");
+    const shiftInput = document.getElementById("shiftInput");
+    const sampleIdInput = document.getElementById("sampleIdInput");
+    const analystInput = document.getElementById("analystInput");
+    const outOfSpecSummary = document.getElementById("outOfSpecSummary");
+    const repAnalystName = document.getElementById("repAnalystName");
+    const repShiftSampleMeta = document.getElementById("repShiftSampleMeta");
+    const syrupTypeSelect = document.getElementById("syrupTypeSelect");
+    const syrupBrixInput = document.getElementById("syrupBrixInput");
+    const syrupDryMatterHint = document.getElementById("syrupDryMatterHint");
+    const syrupDilutionSelect = document.getElementById("syrupDilutionSelect");
+    const syrupDilutedBrixHint = document.getElementById("syrupDilutedBrixHint");
+    const syrupBatchInput = document.getElementById("syrupBatchInput");
+    const syrupOrgCard = document.getElementById("syrupOrgCard");
+    const syrupOrgSelect = document.getElementById("syrupOrgSelect");
+    const syrupOrgBadge = document.getElementById("syrupOrgBadge");
+    const syrupOrgNote = document.getElementById("syrupOrgNote");
+    const syrupAcidCard = document.getElementById("syrupAcidCard");
+    const syrupAcidInput = document.getElementById("syrupAcidInput");
+    const syrupAcidMaxInput = document.getElementById("syrupAcidMaxInput");
+    const syrupAcidBadge = document.getElementById("syrupAcidBadge");
+    const syrupPhCard = document.getElementById("syrupPhCard");
+    const syrupPhInput = document.getElementById("syrupPhInput");
+    const syrupPhMinInput = document.getElementById("syrupPhMinInput");
+    const syrupPhMaxInput = document.getElementById("syrupPhMaxInput");
+    const syrupPhBadge = document.getElementById("syrupPhBadge");
+    const syrupMafaCard = document.getElementById("syrupMafaCard");
+    const syrupMafaInput = document.getElementById("syrupMafaInput");
+    const syrupMafaBadge = document.getElementById("syrupMafaBadge");
+    const syrupMafaNote = document.getElementById("syrupMafaNote");
+    const syrupColiCard = document.getElementById("syrupColiCard");
+    const syrupColiInput = document.getElementById("syrupColiInput");
+    const syrupColiBadge = document.getElementById("syrupColiBadge");
+    const syrupColiNote = document.getElementById("syrupColiNote");
+
+    const headerTargetBadge = document.getElementById("headerTargetBadge");
+    const productCards = document.querySelectorAll(".product-card");
+    const modeLabBtn = document.getElementById("modeLabBtn");
+    const modeSaturatorBtn = document.getElementById("modeSaturatorBtn");
+
+    const leftCardTitle = document.getElementById("leftCardTitle");
+    const leftCardDesc = document.getElementById("leftCardDesc");
+    const customTargetBox = document.getElementById("customTargetBox");
+    const customTargetInput = document.getElementById("customTargetInput");
+    const customTargetVal = document.getElementById("customTargetVal");
+
+    const pressureInputGroup = document.getElementById("pressureInputGroup");
+    const targetCo2InputGroup = document.getElementById("targetCo2InputGroup");
+    const pressNum = document.getElementById("pressNum");
+    const pressRange = document.getElementById("pressRange");
+    const desiredCo2Num = document.getElementById("desiredCo2Num");
+    const desiredCo2Range = document.getElementById("desiredCo2Range");
+
+    const tempNum = document.getElementById("tempNum");
+    const tempRange = document.getElementById("tempRange");
+    const brixNum = document.getElementById("brixNum");
+    const brixRange = document.getElementById("brixRange");
+    const waterTagBadge = document.getElementById("waterTagBadge");
+    const phInput = document.getElementById("phInput");
+    const ecInput = document.getElementById("ecInput");
+    const airCheck = document.getElementById("airCheck");
+
+    const rightCardTitle = document.getElementById("rightCardTitle");
+    const calcBadge = document.getElementById("calcBadge");
+    const mainGramText = document.getElementById("mainGramText");
+    const massPercentText = document.getElementById("massPercentText");
+    const dryMatterPercentText = document.getElementById("dryMatterPercentText");
+    const kgPer1000LText = document.getElementById("kgPer1000LText");
+    const secondaryCardLabel = document.getElementById("secondaryCardLabel");
+    const secondaryValueText = document.getElementById("secondaryValueText");
+    const secondaryUnitText = document.getElementById("secondaryUnitText");
+    const secondarySubText = document.getElementById("secondarySubText");
+    const rangeLabelText = document.getElementById("rangeLabelText");
+    const rangeTargetText = document.getElementById("rangeTargetText");
+    const targetZoneBar = document.getElementById("targetZoneBar");
+    const calcMarker = document.getElementById("calcMarker");
+    const advisoryBanner = document.getElementById("advisoryBanner");
+
+    const organolepticSelect = document.getElementById("organolepticSelect");
+    const organolepticNoteInput = document.getElementById("organolepticNoteInput");
+    const organolepticCard = document.getElementById("organolepticCard");
+    const organolepticStatusTag = document.getElementById("organolepticStatusTag");
+
+    const dryMatterCardVal = document.getElementById("dryMatterCardVal");
+    const phCard = document.getElementById("phCard");
+    const phMinInput = document.getElementById("phMinInput");
+    const phMaxInput = document.getElementById("phMaxInput");
+    const phStatusTag = document.getElementById("phStatusTag");
+    const phNote = document.getElementById("phNote");
+
+    const acidityCard = document.getElementById("acidityCard");
+    const acidityStatusTag = document.getElementById("acidityStatusTag");
+    const acidityInput = document.getElementById("acidityInput");
+    const acidityMaxInput = document.getElementById("acidityMaxInput");
+    const acidityNote = document.getElementById("acidityNote");
+
+    const mafaCard = document.getElementById("mafaCard");
+    const mafaStatusTag = document.getElementById("mafaStatusTag");
+    const mafaInput = document.getElementById("mafaInput");
+    const mafaNote = document.getElementById("mafaNote");
+
+    const coliCard = document.getElementById("coliCard");
+    const coliStatusTag = document.getElementById("coliStatusTag");
+    const coliInput = document.getElementById("coliInput");
+    const coliNote = document.getElementById("coliNote");
+
+    const overallComplianceBadge = document.getElementById("overallComplianceBadge");
+    const waterSummaryBox = document.getElementById("waterSummaryBox");
+    const airSummaryBox = document.getElementById("airSummaryBox");
+
+    const reportObjectSubtitle = document.getElementById("reportObjectSubtitle");
+    const reportDateTime = document.getElementById("reportDateTime");
+    const reportVerdictBadge = document.getElementById("reportVerdictBadge");
+    const repCo2RowVal = document.getElementById("repCo2RowVal");
+    const repCo2TargetRow = document.getElementById("repCo2TargetRow");
+    const repCo2Status = document.getElementById("repCo2Status");
+    const repOrganolepticVal = document.getElementById("repOrganolepticVal");
+    const repOrganolepticStatus = document.getElementById("repOrganolepticStatus");
+    const repDryMatterVal = document.getElementById("repDryMatterVal");
+    const repBrixInfo = document.getElementById("repBrixInfo");
+    const repAcidityVal = document.getElementById("repAcidityVal");
+    const repAcidityNorm = document.getElementById("repAcidityNorm");
+    const repAcidityStatus = document.getElementById("repAcidityStatus");
+    const repPhVal = document.getElementById("repPhVal");
+    const repPhNorm = document.getElementById("repPhNorm");
+    const repPhStatus = document.getElementById("repPhStatus");
+    const repMafaVal = document.getElementById("repMafaVal");
+    const repMafaStatus = document.getElementById("repMafaStatus");
+    const repColiVal = document.getElementById("repColiVal");
+    const repColiStatus = document.getElementById("repColiStatus");
+
+    // Logo fallback handler
+    brandLogoImg.addEventListener("error", () => {
+      brandLogoImg.classList.add("hidden");
+      brandLogoFallback.classList.remove("hidden");
+    });
+
+    function fmtComma(num, decimals = 2) {
+      return Number(num).toFixed(decimals).replace(".", ",");
+    }
+
+    function getDensityGL(brix) {
+      return 1000 * (1 + 0.00386 * brix + 0.000014 * brix * brix);
+    }
+
+    function getDryMatterMassPercent(brix, co2Gram, densityGL) {
+      const cleanBrix = Math.max(0, brix);
+      if (cleanBrix === 0) return 0;
+      const dryMatterGramsPerLiter = (cleanBrix / 100) * densityGL;
+      return (dryMatterGramsPerLiter / (densityGL + Math.max(0, co2Gram))) * 100;
+    }
+
+    function setVerdictBadge(el, isOk, customOkText, customFailText) {
+      const okLabel = customOkText || "Laýyk";
+      const failLabel = customFailText || "Laýyk däl";
+      if (isOk) {
+        el.textContent = okLabel;
+        el.className = el.dataset.baseClass
+          ? `${el.dataset.baseClass} bg-emerald-100 text-emerald-800 border-emerald-300`
+          : "text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800";
+      } else {
+        el.textContent = failLabel;
+        el.className = el.dataset.baseClass
+          ? `${el.dataset.baseClass} bg-rose-100 text-rose-800 border-rose-300`
+          : "text-[11px] font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-800";
+      }
+    }
+
+    function computeCo2FromPressure(pGauge, tempC, brix, ec, productKey, hasAir) {
+      const pAbsBar = Math.max(0, pGauge) + 1.013;
+      const kHenry = 0.034 * Math.exp(0.031 * (25 - Math.max(0, tempC)));
+      const brixFactor = Math.max(0.72, 1 - 0.0065 * Math.max(0, brix));
+      let gramPerLiter = pAbsBar * kHenry * 44.01 * brixFactor;
+
+      if (productKey === "mineral_suw" && ec > 0) {
+        const ionicFactor = Math.max(0.94, 1 - ec / 100000);
+        gramPerLiter *= ionicFactor;
+      }
+
+      if (hasAir) {
+        gramPerLiter *= 0.94;
+      }
+
+      return Math.max(0, gramPerLiter);
+    }
+
+    function computePressureForTargetCo2(targetGram, tempC, brix, ec, productKey, hasAir) {
+      const kHenry = 0.034 * Math.exp(0.031 * (25 - Math.max(0, tempC)));
+      const brixFactor = Math.max(0.72, 1 - 0.0065 * Math.max(0, brix));
+      let factor = kHenry * 44.01 * brixFactor;
+
+      if (productKey === "mineral_suw" && ec > 0) {
+        factor *= Math.max(0.94, 1 - ec / 100000);
+      }
+
+      if (hasAir) {
+        factor *= 0.94;
+      }
+
+      if (factor <= 0) return 0;
+      const pAbsRequired = targetGram / factor;
+      return Math.max(0, pAbsRequired - 1.013);
+    }
+
+    function updateTimestamp() {
+      const now = new Date();
+      const formatted = now.toLocaleString("tk-TM", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      reportDateTime.textContent = formatted;
+      headerLiveClock.textContent = formatted;
+    }
+
+    function setObjectMode(mode) {
+      objectMode = mode;
+      if (mode === "finished") {
+        objFinishedBtn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-soft transition cursor-pointer";
+        objSyrupBtn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+        finishedProductControls.classList.remove("hidden");
+        syrupPanel.classList.add("hidden");
+      } else {
+        objSyrupBtn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-soft transition cursor-pointer";
+        objFinishedBtn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+        finishedProductControls.classList.add("hidden");
+        syrupPanel.classList.remove("hidden");
+      }
+      recalculate();
+    }
+
+    function selectProduct(key) {
+      selectedProductKey = key;
+      const prod = PRODUCTS[key];
+
+      productCards.forEach((card) => {
+        const isSelected = card.dataset.product === key;
+        card.className = isSelected
+          ? "product-card text-left rounded-2xl border-2 border-red-600 bg-red-50/30 p-3.5 transition shadow-soft cursor-pointer"
+          : "product-card text-left rounded-2xl border border-slate-200 hover:border-slate-300 bg-white p-3.5 transition cursor-pointer";
+      });
+
+      if (key === "custom") {
+        customTargetBox.classList.remove("hidden");
+      } else {
+        customTargetBox.classList.add("hidden");
+      }
+
+      if (prod.isWater) {
+        brixNum.value = "0.0";
+        brixRange.value = "0.0";
+        brixNum.disabled = true;
+        brixRange.disabled = true;
+        waterTagBadge.classList.remove("hidden");
+      } else {
+        brixNum.disabled = false;
+        brixRange.disabled = false;
+        waterTagBadge.classList.add("hidden");
+        if (key !== "custom") {
+          brixNum.value = prod.brix.toFixed(1);
+          brixRange.value = prod.brix;
+        }
+      }
+
+      const activeTarget = key === "custom" ? (parseFloat(customTargetInput.value) || 8.5) : prod.target;
+      desiredCo2Num.value = activeTarget.toFixed(1);
+      desiredCo2Range.value = activeTarget;
+
+      recalculate();
+    }
+
+    function setMode(mode) {
+      activeMode = mode;
+      if (mode === "lab") {
+        modeLabBtn.className = "inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-soft transition cursor-pointer";
+        modeSaturatorBtn.className = "inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition cursor-pointer";
+        pressureInputGroup.classList.remove("hidden");
+        targetCo2InputGroup.classList.add("hidden");
+        leftCardTitle.textContent = "Ölçeg görkezijilerini giriziň";
+        leftCardDesc.textContent = "Çüýşedäki manometr basyşyny, suwuklygyň temperaturasyny we Brix derejesini saýlaň.";
+        rightCardTitle.textContent = "Hasaplanan CO₂ Mukdary";
+        secondaryCardLabel.textContent = "GÖWRÜMLEÝIŇ GAZ";
+        secondaryUnitText.textContent = "GV";
+        secondarySubText.textContent = "1 GV = 1,977 g/l CO₂";
+      } else {
+        modeSaturatorBtn.className = "inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-soft transition cursor-pointer";
+        modeLabBtn.className = "inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition cursor-pointer";
+        pressureInputGroup.classList.add("hidden");
+        targetCo2InputGroup.classList.remove("hidden");
+        leftCardTitle.textContent = "Saturator sazlamalaryny giriziň";
+        leftCardDesc.textContent = "Maksatly CO₂ mukdaryna görä zerur bolan saturator manometr basyşyny (bar) hasaplaň.";
+        rightCardTitle.textContent = "Saturator Basyşy we CO₂";
+        secondaryCardLabel.textContent = "ZERUR BASYŞ";
+        secondaryUnitText.textContent = "bar";
+        secondarySubText.textContent = "Saturator manometr görkezijisi";
+      }
+      recalculate();
+    }
+
+    function recalculate() {
+      try {
+        const prod = PRODUCTS[selectedProductKey];
+        const targetCo2 = selectedProductKey === "custom"
+          ? Math.max(0.5, parseFloat(customTargetInput.value) || 8.5)
+          : prod.target;
+
+        customTargetVal.textContent = `${fmtComma(targetCo2, 2)} g/l`;
+        headerTargetBadge.textContent = `${prod.name} standarty: ${fmtComma(targetCo2, 1)} g/l • ${fmtComma(prod.brix, 1)} °Bx`;
+
+        const tempC = Math.max(0, parseFloat(tempNum.value) || 0);
+        const brix = prod.isWater ? 0 : Math.max(0, parseFloat(brixNum.value) || 0);
+        const ph = parseFloat(phInput.value) || 0;
+        const ec = Math.max(0, parseFloat(ecInput.value) || 0);
+        const hasAir = airCheck.checked;
+
+        let calculatedGram = 0;
+        let calculatedPress = 0;
+
+        if (activeMode === "lab") {
+          calculatedPress = Math.max(0, parseFloat(pressNum.value) || 0);
+          calculatedGram = computeCo2FromPressure(calculatedPress, tempC, brix, ec, selectedProductKey, hasAir);
+        } else {
+          calculatedGram = Math.max(0, parseFloat(desiredCo2Num.value) || targetCo2);
+          calculatedPress = computePressureForTargetCo2(calculatedGram, tempC, brix, ec, selectedProductKey, hasAir);
+        }
+
+        const gv = calculatedGram / 1.977;
+        const densityGL = getDensityGL(brix);
+        const massPercent = (calculatedGram / (densityGL + calculatedGram)) * 100;
+        const dryMatterPercent = getDryMatterMassPercent(brix, calculatedGram, densityGL);
+        const kgPer1000L = calculatedGram;
+
+        mainGramText.textContent = fmtComma(calculatedGram, 2);
+        massPercentText.textContent = `${fmtComma(massPercent, 3)} %`;
+        dryMatterPercentText.textContent = `Gury madda (Brix): ${fmtComma(dryMatterPercent, 3)} %`;
+        dryMatterCardVal.textContent = `${fmtComma(dryMatterPercent, 3)} %`;
+        kgPer1000LText.textContent = `${fmtComma(kgPer1000L, 2)} kg / 1000 L`;
+
+        secondaryValueText.textContent = activeMode === "lab" ? fmtComma(gv, 2) : fmtComma(calculatedPress, 2);
+
+        rangeLabelText.textContent = `${prod.name} üçin standart kada:`;
+        rangeTargetText.textContent = `${fmtComma(targetCo2, 2)} g/l`;
+
+        const maxScale = 13.0;
+        const targetPctPos = Math.min(96, Math.max(4, (targetCo2 / maxScale) * 100));
+        const zoneWidthPct = 6;
+        targetZoneBar.style.left = `${Math.max(0, targetPctPos - zoneWidthPct / 2)}%`;
+        targetZoneBar.style.width = `${zoneWidthPct}%`;
+
+        const markerPctPos = Math.min(98, Math.max(2, (calculatedGram / maxScale) * 100));
+        calcMarker.style.left = `${markerPctPos}%`;
+
+        const diff = calculatedGram - targetCo2;
+        const co2Ok = Math.abs(diff) <= 0.35 && !hasAir;
+        if (co2Ok) {
+          calcBadge.className = "px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
+          calcBadge.textContent = "Kadaly aralykda";
+          advisoryBanner.className = "rounded-2xl border border-emerald-200 bg-emerald-50/90 p-4 text-xs sm:text-sm text-emerald-950 leading-relaxed";
+          advisoryBanner.textContent = `Hasaplanan CO₂ mukdary (${fmtComma(calculatedGram, 2)} g/l • ${fmtComma(massPercent, 3)} %) ${prod.name} standartyna (${fmtComma(targetCo2, 1)} g/l) laýyk gelýär.`;
+        } else if (hasAir) {
+          calcBadge.className = "px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
+          calcBadge.textContent = diff > 0.35 ? "Ýokary gazlaşdyrylan" : "Howa duýduryşy";
+          advisoryBanner.className = "rounded-2xl border border-amber-200 bg-amber-50/90 p-4 text-xs sm:text-sm text-amber-950 leading-relaxed";
+          advisoryBanner.textContent = `Hasaplanan CO₂ mukdary ${fmtComma(calculatedGram, 2)} g/l (${fmtComma(massPercent, 3)} %). Ulgamda howa (O₂/N₂) bellenildi — guýulýan wagty köpürme we netijeli gazlaşdyrmanyň peselmegi ähtimal.`;
+        } else if (diff > 0.35) {
+          calcBadge.className = "px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
+          calcBadge.textContent = "Ýokary gazlaşdyrylan";
+          advisoryBanner.className = "rounded-2xl border border-amber-200 bg-amber-50/90 p-4 text-xs sm:text-sm text-amber-950 leading-relaxed";
+          advisoryBanner.textContent = `Hasaplanan CO₂ mukdary (${fmtComma(calculatedGram, 2)} g/l) ${prod.name} standartyndan (${fmtComma(targetCo2, 1)} g/l) ýokary. Basyşy azaldyň ýa-da temperaturany gözegçilikde saklaň.`;
+        } else {
+          calcBadge.className = "px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800";
+          calcBadge.textContent = "Pes gazlaşdyrylan";
+          advisoryBanner.className = "rounded-2xl border border-sky-200 bg-sky-50/90 p-4 text-xs sm:text-sm text-sky-950 leading-relaxed";
+          advisoryBanner.textContent = `Hasaplanan CO₂ mukdary (${fmtComma(calculatedGram, 2)} g/l) ${prod.name} standartyndan (${fmtComma(targetCo2, 1)} g/l) pesräk. Basyşy ýokarlandyryň ýa-da suwuklygyň temperaturasyny düşüriň.`;
+        }
+
+        // Finished product lab checks
+        const organolepticOk = organolepticSelect.value === "compliant";
+        const organolepticText = (organolepticNoteInput.value || "").trim() || (organolepticOk ? "Talaba laýyk" : "Talaba laýyk däl");
+        setVerdictBadge(organolepticStatusTag, organolepticOk, "Laýyk", "Laýyk däl");
+        organolepticCard.className = organolepticOk
+          ? "rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5"
+          : "rounded-2xl border-2 border-rose-300 bg-rose-50/50 p-4 space-y-2.5";
+
+        const phMin = parseFloat(phMinInput.value);
+        const phMax = parseFloat(phMaxInput.value);
+        const validMin = Number.isFinite(phMin) ? phMin : 2.5;
+        const validMax = Number.isFinite(phMax) ? phMax : 6.5;
+        const phOk = ph >= Math.min(validMin, validMax) && ph <= Math.max(validMin, validMax);
+        setVerdictBadge(phStatusTag, phOk, "Laýyk", "Laýyk däl");
+        phNote.textContent = phOk
+          ? `pH ${fmtComma(ph, 2)} — Laýyk (${fmtComma(validMin, 1)}–${fmtComma(validMax, 1)})`
+          : `pH ${fmtComma(ph, 2)} — Laýyk däl (${fmtComma(validMin, 1)}–${fmtComma(validMax, 1)})`;
+        phNote.className = phOk ? "text-xs font-bold text-emerald-700" : "text-xs font-bold text-rose-600";
+        phCard.className = phOk
+          ? "rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2"
+          : "rounded-2xl border-2 border-rose-300 bg-rose-50/50 p-4 space-y-2";
+
+        const acidity = Math.max(0, parseFloat(acidityInput.value) || 0);
+        const acidityMax = Math.max(0.1, parseFloat(acidityMaxInput.value) || 3.5);
+        const mafa = Math.max(0, parseFloat(mafaInput.value) || 0);
+        const coli = Math.max(0, parseFloat(coliInput.value) || 0);
+
+        const acidityOk = acidity <= acidityMax;
+        setVerdictBadge(acidityStatusTag, acidityOk, "Laýyk", "Laýyk däl");
+        acidityNote.textContent = acidityOk
+          ? `${fmtComma(acidity, 1)} — Laýyk (≤ ${fmtComma(acidityMax, 1)})`
+          : `${fmtComma(acidity, 1)} — Laýyk däl (> ${fmtComma(acidityMax, 1)})`;
+        acidityNote.className = acidityOk ? "text-xs font-bold text-emerald-700" : "text-xs font-bold text-rose-600";
+        acidityCard.className = acidityOk
+          ? "rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5"
+          : "rounded-2xl border-2 border-rose-300 bg-rose-50/50 p-4 space-y-2.5";
+
+        const mafaOk = mafa <= 1;
+        setVerdictBadge(mafaStatusTag, mafaOk, "Laýyk (≤ 1)", "Laýyk däl");
+        mafaNote.textContent = mafaOk ? `${mafa} — Laýyk (kada 1)` : `${mafa} — Laýyk däl (1-den köp)`;
+        mafaNote.className = mafaOk ? "text-xs font-bold text-emerald-700" : "text-xs font-bold text-rose-600";
+        mafaCard.className = mafaOk
+          ? "rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5"
+          : "rounded-2xl border-2 border-rose-300 bg-rose-50/50 p-4 space-y-2.5";
+
+        const coliOk = coli <= 3;
+        setVerdictBadge(coliStatusTag, coliOk, "Laýyk (≤ 3)", "Laýyk däl");
+        coliNote.textContent = coliOk ? `${coli} — Laýyk (3-den köp däl)` : `${coli} — Laýyk däl (3-den köp)`;
+        coliNote.className = coliOk ? "text-xs font-bold text-emerald-700" : "text-xs font-bold text-rose-600";
+        coliCard.className = coliOk
+          ? "rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5"
+          : "rounded-2xl border-2 border-rose-300 bg-rose-50/50 p-4 space-y-2.5";
+
+        // Syrup quality control checks
+        const syrupName = syrupTypeSelect.value;
+        const syrupBrix = Math.max(0, parseFloat(syrupBrixInput.value) || 0);
+        const syrupDensity = getDensityGL(syrupBrix);
+        const syrupDryPct = getDryMatterMassPercent(syrupBrix, 0, syrupDensity);
+        syrupDryMatterHint.textContent = `Gury madda: ${fmtComma(syrupDryPct, 3)} %`;
+
+        const ratioVal = syrupDilutionSelect.value;
+        if (ratioVal === "1:4") {
+          syrupDilutedBrixHint.textContent = `1:4 garylanda çaklama Brix: ~${fmtComma(syrupBrix / 5, 1)} °Bx`;
+        } else if (ratioVal === "1:5") {
+          syrupDilutedBrixHint.textContent = `1:5 garylanda çaklama Brix: ~${fmtComma(syrupBrix / 6, 1)} °Bx`;
+        } else if (ratioVal === "1:3") {
+          syrupDilutedBrixHint.textContent = `1:3 garylanda çaklama Brix: ~${fmtComma(syrupBrix / 4, 1)} °Bx`;
+        } else {
+          syrupDilutedBrixHint.textContent = "Arassa sirop barlagy";
+        }
+
+        const syrupOrgOk = syrupOrgSelect.value === "compliant";
+        const syrupOrgText = (syrupOrgNote.value || "").trim() || (syrupOrgOk ? "Talaba laýyk" : "Talaba laýyk däl");
+        setVerdictBadge(syrupOrgBadge, syrupOrgOk, "Laýyk", "Laýyk däl");
+        syrupOrgCard.className = syrupOrgOk
+          ? "rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5 space-y-2"
+          : "rounded-2xl border-2 border-rose-300 bg-rose-50/50 p-3.5 space-y-2";
+
+        const syrupAcid = Math.max(0, parseFloat(syrupAcidInput.value) || 0);
+        const syrupAcidMax = Math.max(0.1, parseFloat(syrupAcidMaxInput.value) || 12.0);
+        const syrupAcidOk = syrupAcid <= syrupAcidMax;
+        setVerdictBadge(syrupAcidBadge, syrupAcidOk, "Laýyk", "Laýyk däl");
+        syrupAcidCard.className = syrupAcidOk
+          ? "rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5 space-y-2"
+          : "rounded-2xl border-2 border-rose-300 bg-rose-50/50 p-3.5 space-y-2";
+
+        const syrupPh = parseFloat(syrupPhInput.value) || 0;
+        const syrupPhMin = parseFloat(syrupPhMinInput.value) || 2.5;
+        const syrupPhMax = parseFloat(syrupPhMaxInput.value) || 5.5;
+        const syrupPhOk = syrupPh >= Math.min(syrupPhMin, syrupPhMax) && syrupPh <= Math.max(syrupPhMin, syrupPhMax);
+        setVerdictBadge(syrupPhBadge, syrupPhOk, "Laýyk", "Laýyk däl");
+        syrupPhCard.className = syrupPhOk
+          ? "rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5 space-y-2"
+          : "rounded-2xl border-2 border-rose-300 bg-rose-50/50 p-3.5 space-y-2";
+
+        const syrupMafa = Math.max(0, parseFloat(syrupMafaInput.value) || 0);
+        const syrupMafaOk = syrupMafa <= 1;
+        setVerdictBadge(syrupMafaBadge, syrupMafaOk, "Laýyk", "Laýyk däl");
+        syrupMafaNote.textContent = syrupMafaOk ? `Kada 1 (≤ 1) — Laýyk` : `${syrupMafa} — Laýyk däl`;
+        syrupMafaNote.className = syrupMafaOk ? "text-[11px] font-bold text-emerald-700" : "text-[11px] font-bold text-rose-600";
+        syrupMafaCard.className = syrupMafaOk
+          ? "rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5 space-y-2"
+          : "rounded-2xl border-2 border-rose-300 bg-rose-50/50 p-3.5 space-y-2";
+
+        const syrupColi = Math.max(0, parseFloat(syrupColiInput.value) || 0);
+        const syrupColiOk = syrupColi <= 3;
+        setVerdictBadge(syrupColiBadge, syrupColiOk, "Laýyk", "Laýyk däl");
+        syrupColiNote.textContent = syrupColiOk ? `3-den köp däl — Laýyk` : `${syrupColi} — Laýyk däl`;
+        syrupColiNote.className = syrupColiOk ? "text-[11px] font-bold text-emerald-700" : "text-[11px] font-bold text-rose-600";
+        syrupColiCard.className = syrupColiOk
+          ? "rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5 space-y-2"
+          : "rounded-2xl border-2 border-rose-300 bg-rose-50/50 p-3.5 space-y-2";
+
+        const allSyrupOk = syrupOrgOk && syrupAcidOk && syrupPhOk && syrupMafaOk && syrupColiOk;
+        syrupOverallBadge.dataset.baseClass = "px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border";
+        setVerdictBadge(syrupOverallBadge, allSyrupOk, "Laýyk", "Laýyk däl");
+
+        // Collect out-of-spec items for clear breakdown
+        const failedItems = [];
+        if (objectMode === "syrup") {
+          if (!syrupOrgOk) failedItems.push("Organoleptika");
+          if (!syrupAcidOk) failedItems.push("Sirop turşulygy");
+          if (!syrupPhOk) failedItems.push("Sirop pH");
+          if (!syrupMafaOk) failedItems.push("MAFA (> 1)");
+          if (!syrupColiOk) failedItems.push("Koli indeks (> 3)");
+        } else {
+          if (!co2Ok) failedItems.push(hasAir && Math.abs(diff) <= 0.35 ? "CO₂ (Howa duýduryşy)" : "CO₂ mukdary");
+          if (!organolepticOk) failedItems.push("Organoleptika");
+          if (!phOk) failedItems.push("pH derejesi");
+          if (!acidityOk) failedItems.push("Turşulyk");
+          if (!mafaOk) failedItems.push("MAFA (> 1)");
+          if (!coliOk) failedItems.push("Koli indeks (> 3)");
+        }
+
+        const overallOk = failedItems.length === 0;
+
+        if (overallOk) {
+          outOfSpecSummary.textContent = "Ähli gözegçilik görkezijileri bellenen talaplara laýyk gelýär.";
+          outOfSpecSummary.className = "text-xs font-bold text-emerald-700 mt-1";
+        } else {
+          outOfSpecSummary.textContent = `Talaba laýyk däl görkezijiler: ${failedItems.join(", ")}`;
+          outOfSpecSummary.className = "text-xs font-extrabold text-rose-600 mt-1";
+        }
+
+        const cleanAnalyst = (analystInput.value || "").trim();
+        const cleanShift = (shiftInput.value || "").trim() || "—";
+        const cleanSampleId = (sampleIdInput.value || "").trim() || "—";
+        repAnalystName.textContent = cleanAnalyst || "_____________________";
+        repShiftSampleMeta.textContent = `Smena: ${cleanShift} • Nusga №: ${cleanSampleId} • SUPER KOLA TURKMEN JV • LAB`;
+
+        overallComplianceBadge.dataset.baseClass = "px-4 py-1.5 rounded-full text-xs sm:text-sm font-black border";
+        setVerdictBadge(overallComplianceBadge, overallOk, "Laýyk", "Laýyk däl");
+
+        reportVerdictBadge.dataset.baseClass = "px-3.5 py-1 rounded-full text-xs font-black border";
+        setVerdictBadge(reportVerdictBadge, overallOk, "Laýyk", "Laýyk däl");
+
+        if (selectedProductKey === "mineral_suw") {
+          waterSummaryBox.textContent = `Minerallaşdyrylan suw (pH: ${fmtComma(ph, 2)}, EC: ${ec} µS/cm, gury madda: ${fmtComma(dryMatterPercent, 3)} %): Duz ionlary geçirijiligi we bufer ulgamyny ýokarlandyrýar; CO₂ gazlanmasy esasan temperatura we basyşa bagly.`;
+        } else if (selectedProductKey === "gazly_suw") {
+          waterSummaryBox.textContent = `Gazly suw (pH: ${fmtComma(ph, 2)}, EC: ${ec} µS/cm, gury madda: ${fmtComma(dryMatterPercent, 3)} %): Bufer häsiýeti gowşak bolany üçin CO₂ goşulanda pH çalt aşak düşýär; gazlanmak esasan temperatura we basyşa bagly.`;
+        } else {
+          waterSummaryBox.textContent = `Içgi gözegçiligi (Brix: ${fmtComma(brix, 1)} °Bx, gury madda: ${fmtComma(dryMatterPercent, 3)} %, pH: ${fmtComma(ph, 2)}, EC: ${ec} µS/cm): Brix we temperatura gaz ereýjiligine göni täsir edýär.`;
+        }
+
+        airSummaryBox.textContent = hasAir
+          ? "Howa (O₂ / N₂) bellenildi: Ulgamdaky howa saturasiýa netijeliligini peseldip, çüýşede köpürmäni artdyryp biler."
+          : "Howa ýok bellenildi: Ulgam arassa — CO₂-niň suwuklyga siňmegi üçin amatly şert.";
+
+        // Update formal printable report rows for either Syrup or Finished Product/Water
+        if (objectMode === "syrup") {
+          const batchLabel = (syrupBatchInput.value || "").trim() || "—";
+          reportObjectSubtitle.textContent = `Barlag obýekti: Sirop (${syrupName} • ${batchLabel} • Gatnaşyk: ${ratioVal})`;
+
+          repCo2RowVal.textContent = `Sirop görnüşi: ${syrupName} (${ratioVal})`;
+          repCo2TargetRow.textContent = `Brix: ${fmtComma(syrupBrix, 1)} °Bx`;
+          repCo2Status.textContent = "Sirop";
+          repCo2Status.className = "py-2 px-3 text-right font-bold text-slate-700";
+
+          repOrganolepticVal.textContent = syrupOrgText;
+          repOrganolepticStatus.textContent = syrupOrgOk ? "Laýyk" : "Laýyk däl";
+          repOrganolepticStatus.className = syrupOrgOk ? "py-2 px-3 text-right font-extrabold text-emerald-700" : "py-2 px-3 text-right font-extrabold text-rose-600";
+
+          repDryMatterVal.textContent = `${fmtComma(syrupDryPct, 3)} %`;
+          repBrixInfo.textContent = `Sirop Brix: ${fmtComma(syrupBrix, 1)} °Bx`;
+
+          repAcidityVal.textContent = fmtComma(syrupAcid, 1);
+          repAcidityNorm.textContent = `≤ ${fmtComma(syrupAcidMax, 1)}`;
+          repAcidityStatus.textContent = syrupAcidOk ? "Laýyk" : "Laýyk däl";
+          repAcidityStatus.className = syrupAcidOk ? "py-2 px-3 text-right font-extrabold text-emerald-700" : "py-2 px-3 text-right font-extrabold text-rose-600";
+
+          repPhVal.textContent = `${fmtComma(syrupPh, 2)} (Sirop)`;
+          repPhNorm.textContent = `${fmtComma(syrupPhMin, 1)} — ${fmtComma(syrupPhMax, 1)}`;
+          repPhStatus.textContent = syrupPhOk ? "Laýyk" : "Laýyk däl";
+          repPhStatus.className = syrupPhOk ? "py-2 px-3 text-right font-extrabold text-emerald-700" : "py-2 px-3 text-right font-extrabold text-rose-600";
+
+          repMafaVal.textContent = String(syrupMafa);
+          repMafaStatus.textContent = syrupMafaOk ? "Laýyk" : "Laýyk däl";
+          repMafaStatus.className = syrupMafaOk ? "py-2 px-3 text-right font-extrabold text-emerald-700" : "py-2 px-3 text-right font-extrabold text-rose-600";
+
+          repColiVal.textContent = String(syrupColi);
+          repColiStatus.textContent = syrupColiOk ? "Laýyk" : "Laýyk däl";
+          repColiStatus.className = syrupColiOk ? "py-2 px-3 text-right font-extrabold text-emerald-700" : "py-2 px-3 text-right font-extrabold text-rose-600";
+        } else {
+          reportObjectSubtitle.textContent = `Barlag obýekti: Taýýar önüm / Suw (${prod.name})`;
+
+          repCo2RowVal.textContent = `${prod.name}: ${fmtComma(calculatedGram, 2)} g/l (CO₂: ${fmtComma(massPercent, 3)} %)`;
+          repCo2TargetRow.textContent = `${fmtComma(targetCo2, 1)} g/l (±0,35)`;
+          repCo2Status.textContent = co2Ok ? "Laýyk" : "Laýyk däl";
+          repCo2Status.className = co2Ok ? "py-2 px-3 text-right font-extrabold text-emerald-700" : "py-2 px-3 text-right font-extrabold text-rose-600";
+
+          repOrganolepticVal.textContent = organolepticText;
+          repOrganolepticStatus.textContent = organolepticOk ? "Laýyk" : "Laýyk däl";
+          repOrganolepticStatus.className = organolepticOk ? "py-2 px-3 text-right font-extrabold text-emerald-700" : "py-2 px-3 text-right font-extrabold text-rose-600";
+
+          repDryMatterVal.textContent = `${fmtComma(dryMatterPercent, 3)} %`;
+          repBrixInfo.textContent = `Brix: ${fmtComma(brix, 1)} °Bx (${fmtComma(calculatedPress, 2)} bar, ${fmtComma(tempC, 1)} °C)`;
+
+          repAcidityVal.textContent = fmtComma(acidity, 1);
+          repAcidityNorm.textContent = `≤ ${fmtComma(acidityMax, 1)}`;
+          repAcidityStatus.textContent = acidityOk ? "Laýyk" : "Laýyk däl";
+          repAcidityStatus.className = acidityOk ? "py-2 px-3 text-right font-extrabold text-emerald-700" : "py-2 px-3 text-right font-extrabold text-rose-600";
+
+          repPhVal.textContent = `${fmtComma(ph, 2)} (${ec} µS/cm)`;
+          repPhNorm.textContent = `${fmtComma(validMin, 1)} — ${fmtComma(validMax, 1)}`;
+          repPhStatus.textContent = phOk ? "Laýyk" : "Laýyk däl";
+          repPhStatus.className = phOk ? "py-2 px-3 text-right font-extrabold text-emerald-700" : "py-2 px-3 text-right font-extrabold text-rose-600";
+
+          repMafaVal.textContent = String(mafa);
+          repMafaStatus.textContent = mafaOk ? "Laýyk" : "Laýyk däl";
+          repMafaStatus.className = mafaOk ? "py-2 px-3 text-right font-extrabold text-emerald-700" : "py-2 px-3 text-right font-extrabold text-rose-600";
+
+          repColiVal.textContent = String(coli);
+          repColiStatus.textContent = coliOk ? "Laýyk" : "Laýyk däl";
+          repColiStatus.className = coliOk ? "py-2 px-3 text-right font-extrabold text-emerald-700" : "py-2 px-3 text-right font-extrabold text-rose-600";
+        }
+      } catch (error) {
+        advisoryBanner.className = "rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs sm:text-sm text-rose-800";
+        advisoryBanner.textContent = "Hasaplama wagtynda ýalňyşlyk ýüze çykdy.";
+      }
+    }
+
+    // Event bindings for object mode, product cards & mode buttons
+    objFinishedBtn.addEventListener("click", () => setObjectMode("finished"));
+    objSyrupBtn.addEventListener("click", () => setObjectMode("syrup"));
+
+    syrupTypeSelect.addEventListener("change", () => {
+      const opt = syrupTypeSelect.options[syrupTypeSelect.selectedIndex];
+      if (opt && opt.dataset.brix) {
+        syrupBrixInput.value = parseFloat(opt.dataset.brix).toFixed(1);
+      }
+      if (opt && opt.dataset.ratio) {
+        syrupDilutionSelect.value = opt.dataset.ratio;
+      }
+      recalculate();
+    });
+
+    productCards.forEach((card) => {
+      card.addEventListener("click", () => selectProduct(card.dataset.product));
+    });
+
+    modeLabBtn.addEventListener("click", () => setMode("lab"));
+    modeSaturatorBtn.addEventListener("click", () => setMode("saturator"));
+
+    // Paired slider + number input listeners
+    pressRange.addEventListener("input", () => {
+      pressNum.value = pressRange.value;
+      recalculate();
+    });
+    pressNum.addEventListener("input", () => {
+      pressRange.value = pressNum.value;
+      recalculate();
+    });
+
+    desiredCo2Range.addEventListener("input", () => {
+      desiredCo2Num.value = desiredCo2Range.value;
+      recalculate();
+    });
+    desiredCo2Num.addEventListener("input", () => {
+      desiredCo2Range.value = desiredCo2Num.value;
+      recalculate();
+    });
+
+    tempRange.addEventListener("input", () => {
+      tempNum.value = tempRange.value;
+      recalculate();
+    });
+    tempNum.addEventListener("input", () => {
+      tempRange.value = tempNum.value;
+      recalculate();
+    });
+
+    brixRange.addEventListener("input", () => {
+      brixNum.value = brixRange.value;
+      recalculate();
+    });
+    brixNum.addEventListener("input", () => {
+      brixRange.value = brixNum.value;
+      recalculate();
+    });
+
+    [
+      analystInput,
+      shiftInput,
+      sampleIdInput,
+      customTargetInput,
+      phInput,
+      phMinInput,
+      phMaxInput,
+      ecInput,
+      airCheck,
+      organolepticSelect,
+      organolepticNoteInput,
+      acidityInput,
+      acidityMaxInput,
+      mafaInput,
+      coliInput,
+      syrupBrixInput,
+      syrupDilutionSelect,
+      syrupBatchInput,
+      syrupOrgSelect,
+      syrupOrgNote,
+      syrupAcidInput,
+      syrupAcidMaxInput,
+      syrupPhInput,
+      syrupPhMinInput,
+      syrupPhMaxInput,
+      syrupMafaInput,
+      syrupColiInput
+    ].forEach((el) => {
+      el.addEventListener("input", recalculate);
+      el.addEventListener("change", recalculate);
+    });
+
+    printReportBtn.addEventListener("click", () => {
+      updateTimestamp();
+      recalculate();
+      try {
+        const isEmbeddedFrame = window.self !== window.top;
+        window.print();
+        if (isEmbeddedFrame) {
+          printFallbackNotice.classList.remove("hidden");
+        }
+      } catch (err) {
+        printFallbackNotice.classList.remove("hidden");
+      }
+    });
+
+    closePrintNoticeBtn.addEventListener("click", () => {
+      printFallbackNotice.classList.add("hidden");
+    });
+
+    // Desktop keyboard shortcut (Escape closes print notice)
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !printFallbackNotice.classList.contains("hidden")) {
+        printFallbackNotice.classList.add("hidden");
+      }
+    });
+
+    // Initialize defaults
+    updateTimestamp();
+    setInterval(updateTimestamp, 60000);
+    selectProduct("kola");
+  </script>
+</body>
+</html>
